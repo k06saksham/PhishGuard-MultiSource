@@ -1,0 +1,119 @@
+{
+  "source_file": "PhiUSIIL_external.csv",
+  "labels": {
+    "positive_phishing": "0",
+    "negative_benign": "1"
+  },
+  "clean_rows": 235370,
+  "ambiguous_url_strings_removed": 0,
+  "positive_count": 100520,
+  "negative_count": 134850,
+  "model_sha256": "8023a1494dcd9619c4b526853b0f16138b36a337ee3054972ffb08eced7ecf1f",
+  "threshold": 0.38499999999999984,
+  "all_external_urls": {
+    "threshold": 0.38499999999999984,
+    "rows": 235370,
+    "accuracy": 0.4263882397926669,
+    "balanced_accuracy": 0.4991991643454039,
+    "precision": 0.4266801015267273,
+    "recall": 0.9983983286908078,
+    "specificity": 0.0,
+    "f1": 0.5978572003014336,
+    "roc_auc": 0.1269171851422658,
+    "average_precision": 0.268753362763912,
+    "mcc": -0.03030297068562134,
+    "confusion_matrix": [
+      [
+        0,
+        134850
+      ],
+      [
+        161,
+        100359
+      ]
+    ],
+    "class_report": {
+      "benign": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 134850.0
+      },
+      "phishing": {
+        "precision": 0.4266801015267273,
+        "recall": 0.9983983286908078,
+        "f1-score": 0.5978572003014336,
+        "support": 100520.0
+      },
+      "accuracy": 0.4263882397926669,
+      "macro avg": {
+        "precision": 0.21334005076336365,
+        "recall": 0.4991991643454039,
+        "f1-score": 0.2989286001507168,
+        "support": 235370.0
+      },
+      "weighted avg": {
+        "precision": 0.18222323917859806,
+        "recall": 0.4263882397926669,
+        "f1-score": 0.2553282311862179,
+        "support": 235370.0
+      }
+    }
+  },
+  "domain_overlap": {
+    "unique_external_domains": 196598,
+    "unique_domains_also_in_training_source": 7983,
+    "rows_on_domains_not_in_training_source": 218034
+  },
+  "non_overlapping_domains_only": {
+    "threshold": 0.38499999999999984,
+    "rows": 218034,
+    "accuracy": 0.42551161745415855,
+    "balanced_accuracy": 0.499235885404335,
+    "precision": 0.42578892295265547,
+    "recall": 0.99847177080867,
+    "specificity": 0.0,
+    "f1": 0.5969949486824748,
+    "roc_auc": 0.13285836335047482,
+    "average_precision": 0.26950333669363846,
+    "mcc": -0.029623067530706298,
+    "confusion_matrix": [
+      [
+        0,
+        125116
+      ],
+      [
+        142,
+        92776
+      ]
+    ],
+    "class_report": {
+      "benign": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 125116.0
+      },
+      "phishing": {
+        "precision": 0.42578892295265547,
+        "recall": 0.99847177080867,
+        "f1-score": 0.5969949486824748,
+        "support": 92918.0
+      },
+      "accuracy": 0.42551161745415855,
+      "macro avg": {
+        "precision": 0.21289446147632773,
+        "recall": 0.499235885404335,
+        "f1-score": 0.2984974743412374,
+        "support": 218034.0
+      },
+      "weighted avg": {
+        "precision": 0.18145543879814544,
+        "recall": 0.42551161745415855,
+        "f1-score": 0.2544170938554455,
+        "support": 218034.0
+      }
+    }
+  },
+  "warning": "External data may differ in time period, collection method and label definition. This script does not tune model or threshold on external labels."
+}

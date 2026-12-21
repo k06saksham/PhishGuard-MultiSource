@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+*.csv
+*.zip
+threat_feed.json
+.env
+.streamlit/secrets.toml
+tests

@@ -1,0 +1,8 @@
+{
+  "brand_keywords": [],
+  "phishing_keywords": [
+    "login", "verify", "secure", "account", "update", "confirm",
+    "banking", "signin", "password", "wallet", "billing", "support"
+  ],
+  "high_risk_tlds": [".xyz", ".top", ".click", ".work", ".rest", ".country"]
+}

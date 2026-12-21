@@ -1,0 +1,10 @@
+{
+  "python": "3.13",
+  "scikit_learn": "1.8.0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "joblib": "1.5.3",
+  "idna": "3.17",
+  "model_artifact": "model.joblib",
+  "compatibility_policy": "Keep pinned model-serialization dependencies aligned with this file; retrain and regenerate model.sha256 after changing scikit-learn or model serialization versions."
+}

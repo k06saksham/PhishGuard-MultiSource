@@ -1,0 +1,125 @@
+{
+  "model_profile": "multi_source_char_ngram_domain_disjoint",
+  "training_rows": 497750,
+  "validation_rows": 113226,
+  "test_rows": 146501,
+  "source_datasets": [
+    "Kaggle Malicious URLs (benign/phishing subset)",
+    "UCI PhiUSIIL raw URL + label only"
+  ],
+  "source_label_mapping": {
+    "Kaggle": "type=benign -> 0; type=phishing -> 1",
+    "UCI PhiUSIIL": "label=1 legitimate -> 0; label=0 phishing -> 1"
+  },
+  "source_weighting": {
+    "kaggle_malicious_urls": 0.9,
+    "uci_phiusiil": 0.1
+  },
+  "split_diagnostics": {
+    "split_method": "Fresh stratified 64/16/20 split by registrable-domain groups across the union of Kaggle and UCI sources",
+    "split_seed": 3109,
+    "train_domain_groups": 219359,
+    "validation_domain_groups": 54840,
+    "test_domain_groups": 68550,
+    "domain_overlap_train_validation": 0,
+    "domain_overlap_train_test": 0,
+    "domain_overlap_validation_test": 0,
+    "train_rows": 497750,
+    "validation_rows": 113226,
+    "test_rows": 146501,
+    "class_counts": {
+      "train": {
+        "benign": 372418,
+        "phishing": 125332
+      },
+      "validation": {
+        "benign": 81424,
+        "phishing": 31802
+      },
+      "test": {
+        "benign": 109082,
+        "phishing": 37419
+      }
+    },
+    "source_counts": {
+      "kaggle_malicious_urls": {
+        "train": 346840,
+        "validation": 74760,
+        "test": 100560
+      },
+      "uci_phiusiil": {
+        "train": 150910,
+        "validation": 38466,
+        "test": 45941
+      }
+    }
+  },
+  "dataset_bias_diagnostics": {
+    "www_host_urls": {
+      "count": 144802,
+      "benign_count": 94885,
+      "phishing_count": 49917,
+      "phishing_rate": 0.34472590157594507
+    },
+    "https_root_urls_without_path_or_query": {
+      "count": 106067,
+      "benign_count": 86322,
+      "phishing_count": 19745,
+      "phishing_rate": 0.1861559203145182
+    }
+  },
+  "feature_count": 27,
+  "feature_names": [
+    "url_length",
+    "num_dots",
+    "has_at",
+    "num_digits",
+    "num_special",
+    "has_https",
+    "has_ip",
+    "has_keywords",
+    "domain_length",
+    "num_subdomains",
+    "url_entropy",
+    "has_redirect",
+    "OI",
+    "DSS",
+    "LCS",
+    "host_entropy",
+    "host_digit_count",
+    "host_hyphen_count",
+    "max_host_label_length",
+    "path_length",
+    "path_depth",
+    "query_length",
+    "query_parameter_count",
+    "has_punycode",
+    "has_non_ascii_host",
+    "has_explicit_port",
+    "percent_encoded_count"
+  ],
+  "model_input": "Raw URL string only; HashingVectorizer character 3-4 grams.",
+  "vectorizer": {
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      4
+    ],
+    "n_features": 262144,
+    "alternate_sign": false,
+    "norm": "l2"
+  },
+  "classifier": {
+    "loss": "log_loss",
+    "alpha": 1e-05,
+    "penalty": "l2",
+    "max_iter_requested": 12,
+    "n_iter_actual": 7,
+    "class_weight": null,
+    "average": true
+  },
+  "threshold_policy": "Thresholds chosen using validation domains only; held-out test not used for selection.",
+  "temporal_evaluation": "Unavailable: neither supplied CSV contains reliable per-URL observation timestamps.",
+  "external_evaluation": "The UCI dataset is now one of the training sources. A third dataset is needed for a fully external evaluation.",
+  "notes": "Not an exact reproduction of the paper stacking model. 27 extracted profile fields are diagnostic only; the classifier uses raw URL n-grams."
+}

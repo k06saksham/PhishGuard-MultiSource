@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+.phishguard_cache/
+malicious_phish.csv
+*.csv
+.DS_Store
+threat_feed.json
+*.tmp

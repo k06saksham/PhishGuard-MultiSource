@@ -1,0 +1,7 @@
+streamlit==1.68.0
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.8.0
+joblib==1.5.3
+requests==2.32.4
+idna==3.17
